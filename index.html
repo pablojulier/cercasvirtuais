@@ -3,12 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Analisador Logístico de Cercas virtuais v24.27</title>
+    <title>Analisador Logístico de Cercas virtuais v24.28 </title>
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <style>
         :root {
@@ -190,76 +189,19 @@
     
         <div style="flex: 1; min-width: 300px;">
         <h2 style="margin: 0; font-size: 1.5rem; font-weight: bold; letter-spacing: 0.5px;">
-            🗺️ Analisador Logístico de Cercas virtuais v24.27
+            🗺️ Analisador Logístico de Cercas virtuais v24.28 (offline)
         </h2>
         <span style="font-size: 0.75rem; color: #a0aec0; display: block; margin-top: 2px;">
-            Atualizado em 21/11/2026
+            Atualizado em 11/12/2026
         </span>
     </div>
      </div>
 </div>
-        <!-- ÁREA CENTRALIZADA DO BOTÃO DE ACESSO -->
-        <div style="flex: 1; display: flex; justify-content: center; align-items: center; gap: 10px; margin-right: 90px;">
-            <button id="btn-login-trigger" style="
-                background-color: #2563eb; 
-                color: #ffffff; 
-                border: none; 
-                padding: 8px 20px; 
-                font-weight: bold; 
-                border-radius: 6px; 
-                cursor: pointer; 
-                transition: background 0.2s;
-                font-size: 0.9rem;"
-                onmouseover="this.style.backgroundColor='#1d4ed8'"
-                onmouseout="this.style.backgroundColor='#2563eb'">
-                🔐 ACESSAR / CADASTRAR
-            </button>
-            <span id="user-logged-info" style="font-size: 0.8rem; color: #34d399; font-weight: bold; display: none;"></span>
-        </div>
       </div>
         
     </header>
         <div id="status-libs" style="font-size: 0.8rem; color: #10b981;">● Monitoramento Multicercas Ativo</div>
     </header>
-    <!-- MODAL FLUTUANTE DE LOGIN E CADASTRO -->
-    <div id="login-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 30000; justify-content: center; align-items: center;">
-    <div style="background: white; padding: 25px; border-radius: 8px; max-width: 380px; width: 90%; box-shadow: 0 4px 25px rgba(0,0,0,0.3); display: flex; flex-direction: column; gap: 12px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">
-            <h3 id="login-modal-title" style="font-size: 1.1rem; color: #0f172a;">Acessar Sistema</h3>
-            <button onclick="fecharModalLogin()" style="background: none; border: none; font-size: 1.2rem; cursor: pointer; color: #94a3b8;">&times;</button>
-        </div>
-        
-        <div id="auth-form-fields" style="display: flex; flex-direction: column; gap: 12px;">
-            <div style="display: flex; flex-direction: column; gap: 4px;">
-                <label style="font-size: 0.8rem; font-weight: bold; color: #475569;">E-mail</label>
-                <input type="email" id="auth-email" placeholder="seu@email.com" style="padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 0.9rem;">
-            </div>
-            
-            <div id="container-senha" style="display: flex; flex-direction: column; gap: 4px;">
-                <div style="display: flex; justify-content: space-between; align-items: center;">
-                    <label style="font-size: 0.8rem; font-weight: bold; color: #475569;">Senha</label>
-                    <a href="#" id="link-esqueci-senha" onclick="mudarModoParaRecuperar(event)" style="font-size: 0.75rem; color: #2563eb; text-decoration: none;">Esqueci minha senha</a>
-                </div>
-                <input type="password" id="auth-password" placeholder="••••••••" style="padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 0.9rem;">
-            </div>
-        </div>
-
-        <div id="reset-password-fields" style="display: none; flex-direction: column; gap: 12px;">
-            <p style="font-size: 0.8rem; color: #475569; margin: 0;">Digite sua nova senha abaixo:</p>
-            <div style="display: flex; flex-direction: column; gap: 4px;">
-                <label style="font-size: 0.8rem; font-weight: bold; color: #475569;">Nova Senha</label>
-                <input type="password" id="new-password" placeholder="Mínimo 6 caracteres" style="padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 0.9rem;">
-            </div>
-        </div>
-
-        <button id="btn-auth-primary" onclick="gerenciarAutenticacao()" style="background: #2563eb; color: white; border: none; padding: 10px; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 0.9rem; margin-top: 5px;">Entrar</button>
-        
-        <div id="auth-switch-container" style="text-align: center; font-size: 0.8rem; margin-top: 5px;">
-            <span id="auth-switch-text">Não tem uma conta?</span> 
-            <a href="#" id="auth-switch-link" style="color: #2563eb; font-weight: bold; text-decoration: none;">Cadastre-se</a>
-        </div>
-    </div>
-</div>
 
     <div id="trajeto-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 31000; justify-content: center; align-items: center;">
         <div style="background: white; padding: 20px; border-radius: 8px; max-width: 560px; width: 92%; max-height: 80vh; box-shadow: 0 4px 25px rgba(0,0,0,0.3); display: flex; flex-direction: column; gap: 10px;">
@@ -431,9 +373,6 @@
                             <input type="number" id="input-tempo-descarga" value="30" min="1">
                         </div>
                     </div>
-                    <button id="btn-salvar-supabase" class="btn-salvar" style="background: #10b981; color: white; border: none; padding: 10px 15px; margin-top: 10px; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold; display: none;">
-    💾 SALVAR ALTERAÇÕES NA NUVEM
-</button>
                     <div class="btn-group" style="flex-direction: column; gap: 4px; margin-top: 18px;">
                         <button class="btn-accent" style="font-weight: bold; background-color: #2563eb;" onclick="analisarDadosDasCercas()">⚡ Processar Cercas logísticas</button>
                         
@@ -1796,7 +1735,7 @@
             local.geo = { coordenadas: JSON.parse(JSON.stringify(arrayCoordenadasFormatoPuro)) };
             
             renderizarMarcadoresDeAcessoCercas();
-            logDebug(`Ajuste do perímetro "${local.nome}" salvo na memória. Lembre-se de salvar na nuvem.`);
+            logDebug(`Ajuste do perímetro "${local.nome}" salvo na memória. Use 📥 Exportar JSON para guardar a base de cercas.`);
         });
 
         marcadoresDeReajuste.push(marcadorHandle);
@@ -3038,7 +2977,7 @@ function aplicarFiltroPeriodo() {
     var blob = new Blob([JSON.stringify(arrayExportacao, null, 2)], {type: "application/json"});
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `cercas_logistica_v24.27_${totalRegistros}_registros.json`;
+    a.download = `cercas_logistica_v24.17_${totalRegistros}_registros.json`;
     a.click();
 
     // Notificacao com a contagem exata
@@ -3090,333 +3029,11 @@ function aplicarFiltroPeriodo() {
     };
     reader.readAsText(file);
 }
-// ==========================================
-// INICIALIZAÇÃO BLINDADA DO SUPABASE
-// ==========================================
-// Aqui DEVE ser o link HTTPS do seu projeto
-const MINHA_URL_SUPABASE = 'https://kjvjqrtwrikuoicsqqqn.supabase.co';
-
-// Garanta também que a sua chave pública (anon) esteja correta abaixo:
-const MINHA_CHAVE_SUPABASE = 'sb_publishable_RRlpDE9Gzgd2zb3XJFt8Qw_HE-NEHAD';
-
-// Usamos um nome único (bancoSupabase) para nunca conflitar com variáveis internas
-var bancoSupabase = null;
-try {
-    if (window.supabase && typeof window.supabase.createClient === 'function') {
-        bancoSupabase = window.supabase.createClient(MINHA_URL_SUPABASE, MINHA_CHAVE_SUPABASE);
-    }
-} catch (e) {
-    console.error("Erro ao carregar o cliente do banco de dados:", e);
-}
-// ==========================================
-// CONTROLE DE EXIBIÇÃO DO MODAL DE LOGIN (SUPABASE)
-// ==========================================
-var modoAuthAtual = "login"; // pode ser "login" ou "cadastro"
-
-document.getElementById('btn-login-trigger').addEventListener('click', async function() {
-    var textoBotao = document.getElementById('btn-login-trigger').innerText;
-
-    // Se o botão estiver no modo de "Sair", desloga o usuário no Supabase
-    if (textoBotao.includes("SAIR DA CONTA")) {
-        if (bancoSupabase) {
-            await bancoSupabase.auth.signOut();
-            alert("Sessão encerrada com sucesso!");
-            window.location.reload(); // Recarrega para limpar o mapa e resetar os botões
-        }
-        return;
-    }
-
-    // Se não for logout, abre o modal normalmente (comportamento antigo)
-    document.getElementById('login-modal').style.display = 'flex';
-    configurarModoAuth("login");
-});
-
-function fecharModalLogin() {
-    document.getElementById('login-modal').style.display = 'none';
-}
-
-// Alternador dinâmico entre tela de Login e tela de Cadastro
-document.getElementById('auth-switch-link').addEventListener('click', function(e) {
-    e.preventDefault();
-    if (modoAuthAtual === "login") {
-        configurarModoAuth("cadastro");
-    } else {
-        configurarModoAuth("login");
-    }
-});
-
-function configurarModoAuth(modo) {
-    modoAuthAtual = modo;
-    var txtTitulo = document.getElementById('login-modal-title');
-    var btnPrincipal = document.getElementById('btn-auth-primary');
-    var txtSwitch = document.getElementById('auth-switch-text');
-    var linkSwitch = document.getElementById('auth-switch-link');
-
-    if (modo === "login") {
-        txtTitulo.innerText = "Acessar Sistema";
-        btnPrincipal.innerText = "Entrar";
-        btnPrincipal.style.background = "#2563eb";
-        txtSwitch.innerText = "Não tem uma conta?";
-        linkSwitch.innerText = "Cadastre-se";
-    } else {
-        txtTitulo.innerText = "Criar Nova Conta";
-        btnPrincipal.innerText = "Cadastrar Usuário";
-        btnPrincipal.style.background = "#10b981"; // Cor verde para cadastro
-        txtSwitch.innerText = "Já possui uma conta?";
-        linkSwitch.innerText = "Fazer Login";
-    }
-}
-
-// Evento do botão principal (Conectado ao Supabase com segurança)
-document.getElementById('btn-auth-primary').addEventListener('click', async function() {
-    var email = document.getElementById('auth-email').value;
-    var senha = document.getElementById('auth-password').value;
-    var btnPrincipal = document.getElementById('btn-auth-primary');
-
-   function gerenciarAutenticacao() {
-    console.log("Botão clicado com sucesso!");
-}
-
-    if (!bancoSupabase) {
-        alert("Erro: O banco de dados não foi inicializado corretamente.");
-        return;
-    }
-
-    btnPrincipal.innerText = "Aguarde...";
-    btnPrincipal.disabled = true;
-
-    try {
-        if(modoAuthAtual === "login") {
-            console.log("Executando login para:", email);
-            const { data, error } = await bancoSupabase.auth.signInWithPassword({ email: email, password: senha });
-            
-            if (error) {
-                alert("Erro no acesso: " + error.message);
-                btnPrincipal.innerText = "Entrar";
-                btnPrincipal.disabled = false;
-            } else {
-                alert("Acesso concedido!");
-                fecharModalLogin();
-                window.location.reload(); 
-            }
-        } else {
-            console.log("Executando cadastro para:", email);
-            const { data, error } = await bancoSupabase.auth.signUp({ email: email, password: senha });
-            
-            if (error) {
-                alert("Erro ao cadastrar: " + error.message);
-                btnPrincipal.innerText = "Cadastrar Usuário";
-                btnPrincipal.disabled = false;
-            } else {
-                alert("Cadastro realizado com sucesso! Verifique seu e-mail para confirmação.");
-                configurarModoAuth("login");
-                btnPrincipal.disabled = false;
-            }
-        }
-    } catch (err) {
-        alert("Erro inesperado: " + err.message);
-        btnPrincipal.disabled = false;
-    }
-});
-// ==========================================
-// CONTROLE DE SESSÃO E INTEGRAÇÃO REAL (SUPABASE)
-// ==========================================
-
-// Verificador automático de Sessão Ativa
-async function verificarSessao() {
-    if (!bancoSupabase) return;
-
-    try {
-        const { data: { user } } = await bancoSupabase.auth.getUser();
-        const btnTrigger = document.getElementById('btn-login-trigger');
-        const infoUser = document.getElementById('user-logged-info');
-        const btnSalvar = document.getElementById('btn-salvar-supabase');
-
-        if (!btnTrigger) return;
-
-        if (user) {
-            btnTrigger.innerText = "🚪 SAIR DA CONTA";
-            btnTrigger.style.background = "#ef4444"; 
-            if (infoUser) {
-                infoUser.innerText = "Conectado como: " + user.email;
-                infoUser.style.display = "inline-block";
-            }
-            if (btnSalvar) btnSalvar.style.display = "block"; // Mostra o botão "Salvar Alterações"
-            
-            // Puxa os dados salvos do usuário automaticamente
-            carregarDadosDoUsuario(user.id);
-        } else {
-            btnTrigger.innerText = "🔐 ACESSAR / CADASTRAR";
-            btnTrigger.style.background = "#2563eb";
-            if (infoUser) infoUser.style.display = "none";
-            if (btnSalvar) btnSalvar.style.display = "none"; // Esconde o botão se deslogar
-        }
-    } catch (err) {
-        console.error("Erro na checagem de sessão:", err);
-    }
-}
-
-// FUNÇÃO PARA SALVAR AS CERCAS/ROTAS NO SUPABASE
-async function salvarDadosNoSupabase() {
-    if (!bancoSupabase) return;
-    
-    const { data: { user } } = await bancoSupabase.auth.getUser();
-    if (!user) {
-        alert("Você precisa estar logado para salvar as alterações.");
-        return;
-    }
-
-    const btnSalvar = document.getElementById('btn-salvar-supabase');
-    btnSalvar.innerText = "Salvando...";
-    btnSalvar.disabled = true;
-
-    // Converte o objeto 'locaisCadastrados' limpando referências circulares do Leaflet
-    let dadosLimpos = [];
-    if (typeof locaisCadastrados !== 'undefined') {
-        for (let id in locaisCadastrados) {
-            let local = locaisCadastrados[id];
-            dadosLimpos.push({
-                id: id,
-                nome: local.nome,
-                type: local.type,
-                tipoCerca: local.tipoCerca,
-                coordenadasOriginais: local.coordenadasOriginais,
-                geo: local.geo
-            });
-        }
-    }
-
-    const dadosParaSalvar = { cercas: dadosLimpos };
-
-    try {
-        const { error } = await bancoSupabase
-            .from('BASEjson')
-            .upsert(
-                { user_id: user.id, dados_json: dadosParaSalvar },
-                { onConflict: 'user_id' }
-            );
-
-        if (error) {
-            alert("Erro ao salvar dados: " + error.message);
-        } else {
-            alert("Dados salvos na nuvem com sucesso!");
-        }
-    } catch (err) {
-        console.error(err);
-        alert("Erro de conexão ao salvar.");
-    } finally {
-        btnSalvar.innerText = "💾 SALVAR ALTERAÇÕES NA NUVEM";
-        btnSalvar.disabled = false;
-    }
-}
-
-// FUNÇÃO PARA CARREGAR OS DADOS LOGO APÓS O LOGIN
-async function carregarDadosDoUsuario(userId) {
-    if (!bancoSupabase) return;
-
-    try {
-        const { data, error } = await bancoSupabase
-            .from('BASEjson')
-            .select('dados_json')
-            .eq('user_id', userId)
-            .single();
-
-        if (error && error.code !== 'PGRST116') { 
-            console.error("Erro ao puxar dados:", error.message);
-            return;
-        }
-
-        if (data && data.dados_json && data.dados_json.cercas && typeof locaisCadastrados !== 'undefined') {
-            console.log("Dados carregados da nuvem:", data.dados_json.cercas);
-            
-            locaisCadastrados = {};
-            
-            if (typeof camadaDesenhos !== 'undefined' && typeof camadaDesenhos.clearLayers === 'function') {
-                camadaDesenhos.clearLayers();
-            }
-
-            data.dados_json.cercas.forEach(cerca => {
-                let tipoGeometria = cerca.type || cerca.tipoGeometria;
-                let coordenadas = cerca.coordenadasOriginais || cerca.coordenadas || (cerca.geo && cerca.geo.coordenadas);
-                let nomeCerca = cerca.nome || cerca.nomeLocal;
-                let idCerca = cerca.id || 'cerca_' + Math.random().toString(36).substr(2, 9);
-                let tipoDaCerca = cerca.tipoCerca; // Ex: "CLIENTE", "PROIBIDA", etc.
-                
-                if (!coordenadas) return;
-
-                // 🎨 CONFIGURADOR DE CORES: Define a cor com base no tipo da cerca
-let estiloCerca = { color: "#3388ff", fillColor: "#3388ff", fillOpacity: 0.2 }; // Azul padrão para Descarga e outros
-
-if (tipoDaCerca) {
-    let tipoUpper = tipoDaCerca.toUpperCase();
-    if (tipoUpper.includes("CLIENTE") || tipoUpper.includes("VERDE")) {
-        estiloCerca = { color: "#28a745", fillColor: "#28a745", fillOpacity: 0.2 }; // Verde para Clientes
-    } else if (tipoUpper.includes("PROIBIDA") || tipoUpper.includes("RESTRI") || tipoUpper.includes("VERMELHA")) {
-        estiloCerca = { color: "#dc3545", fillColor: "#dc3545", fillOpacity: 0.2 }; // Vermelho para Zonas Proibidas
-    } else if (tipoUpper.includes("DESCARGA") || tipoUpper.includes("AZUL")) {
-        estiloCerca = { color: "#007bff", fillColor: "#007bff", fillOpacity: 0.2 }; // Azul específico para Áreas de Descarga
-    }
-}
-
-                let novaCamada;
-                
-                // Recria a geometria visual aplicando o estilo configurado acima
-                if (tipoGeometria === "polygon" || tipoGeometria === "Polygon") {
-                    novaCamada = L.polygon(coordenadas, estiloCerca);
-                } else if (tipoGeometria === "rectangle" || tipoGeometria === "Rectangle") {
-                    novaCamada = L.rectangle(coordenadas, estiloCerca);
-                } else if (tipoGeometria === "circle" || tipoGeometria === "Circle") {
-                    let raio = cerca.geo && cerca.geo.radius ? cerca.geo.radius : 60;
-                    estiloCerca.radius = raio;
-                    novaCamada = L.circle(coordenadas[0] || coordenadas, estiloCerca);
-                }
-
-                if (novaCamada) {
-                    if (typeof map !== 'undefined') novaCamada.addTo(map);
-                    
-                    let emoji = typeof obterEmojiPorTipo === "function" ? obterEmojiPorTipo(tipoDaCerca) : "📍";
-                    novaCamada.bindPopup(`<b>${emoji} ${nomeCerca}</b>`);
-                    
-                    novaCamada.on('click', function(e) {
-                        L.DomEvent.stopPropagation(e);
-                        if (typeof activarReajusteDePontos === "function") activarReajusteDePontos(idCerca);
-                    });
-
-                    locaisCadastrados[idCerca] = {
-                        nome: nomeCerca,
-                        type: tipoGeometria,
-                        tipoCerca: tipoDaCerca,
-                        layer: novaCamada,
-                        coordenadasOriginais: coordenadas,
-                        geo: cerca.geo || { coordenadas: coordenadas }
-                    };
-                }
-            });
-
-            if (typeof atualizarListaLocais === "function") {
-                atualizarListaLocais();
-            }
-            if (typeof renderizarMarcadoresDeAcessoCercas === "function") {
-                renderizarMarcadoresDeAcessoCercas();
-            }
-        }
-    } catch (err) {
-        console.error("Erro ao processar dados carregados:", err);
-    }
-}
-
-// Vincula o evento de clique ao botão que você acabou de criar no HTML
-document.getElementById('btn-salvar-supabase').addEventListener('click', salvarDadosNoSupabase);
-
-// Executa a checagem de sessão de forma segura assim que a página carregar por completo
-window.addEventListener('load', function() {
-    setTimeout(verificarSessao, 800);
-});
 // =================================================================
-// FUNÇÃO PARA REMOVER CERCA DA TELA, MEMÓRIA E DA NUVEM PERMANENTEMENTE
+// FUNÇÃO PARA REMOVER CERCA DA TELA E DA MEMÓRIA
 // =================================================================
 function removerCerca(id) {
-    if (confirm("Deseja realmente excluir permanentemente esta cerca virtual?")) {
+    if (confirm("Deseja realmente excluir esta cerca virtual?")) {
         // Limpa as bolinhas vermelhas de edição se estiverem ativas nesta cerca
         if (typeof cercaSendoEditadaId !== 'undefined' && cercaSendoEditadaId === id) {
             limparMarcadoresReajuste();
@@ -3443,200 +3060,12 @@ function removerCerca(id) {
                 renderizarMarcadoresDeAcessoCercas();
             }
             
-            logDebug("Cerca removida localmente. Clique no botão de Salvar para aplicar as mudanças na Nuvem.");
+            logDebug("Cerca removida. Use 📥 Exportar JSON para guardar a base atualizada.");
         } else {
             console.error("Cerca com o ID fornecido não foi encontrada na memória.");
         }
     }
 }
-
-// CONTROLE DE SESSÃO E INTEGRAÇÃO REAL (SUPABASE) - CORRIGIDO
-// ==========================================
-
-// Variável global única de modo
-window.authMode = "login"; 
-
-// 1. FUNÇÃO PARA ATIVAR O MODO DE RECUPERAÇÃO DE SENHA
-function mudarModoParaRecuperar(e) {
-    if (e) e.preventDefault();
-    window.authMode = "recuperar";
-    
-    document.getElementById("login-modal-title").innerText = "Recuperar Senha";
-    document.getElementById("auth-password").parentElement.style.display = "none"; // Oculta o container da senha
-    
-    document.getElementById("btn-auth-primary").innerText = "Enviar e-mail de recuperação";
-    document.getElementById("auth-switch-text").innerText = "Lembrou-se da senha?";
-    document.getElementById("auth-switch-link").innerText = "Voltar para o Login";
-}
-
-// 2. FUNÇÃO AUXILIAR PARA VOLTAR AO LOGIN PADRÃO
-function configurarModoLogin() {
-    window.authMode = "login";
-    document.getElementById("login-modal-title").innerText = "Acessar Sistema";
-    document.getElementById("auth-email").parentElement.style.display = "flex";
-    document.getElementById("auth-password").parentElement.style.display = "flex"; // Mostra a senha novamente
-    
-    const btnPrincipal = document.getElementById('btn-auth-primary');
-    btnPrincipal.innerText = "Entrar";
-    btnPrincipal.style.background = "#2563eb";
-    btnPrincipal.disabled = false;
-
-    document.getElementById("auth-switch-text").innerText = "Não tem uma conta?";
-    document.getElementById("auth-switch-link").innerText = "Cadastre-se";
-}
-
-// 3. LOGICA DO LINK ALTERNADOR ABAIXO DO BOTÃO (LOGIN <-> CADASTRO <-> RECUPERAR)
-document.getElementById("auth-switch-link").addEventListener("click", function(e) {
-    e.preventDefault();
-    
-    if (window.authMode === "recuperar") {
-        configurarModoLogin();
-        return;
-    }
-    
-    if (window.authMode === "login") {
-        window.authMode = "cadastro";
-        document.getElementById("login-modal-title").innerText = "Criar Nova Conta";
-        const btnPrincipal = document.getElementById('btn-auth-primary');
-        btnPrincipal.innerText = "Cadastrar Usuário";
-        btnPrincipal.style.background = "#10b981"; // Verde para cadastro
-        document.getElementById("auth-switch-text").innerText = "Já possui uma conta?";
-        document.getElementById("auth-switch-link").innerText = "Fazer Login";
-    } else {
-        configurarModoLogin();
-    }
-});
-
-// 4. FUNÇÃO DE DISPARO EXCLUSIVA DO BOTÃO (CHAMADA VIA ONCLICK)
-async function gerenciarAutenticacao() {
-    var email = document.getElementById('auth-email').value.trim();
-    var senha = document.getElementById('auth-password').value;
-    var btnPrincipal = document.getElementById('btn-auth-primary');
-
-    if (!bancoSupabase) {
-        alert("Erro: O banco de dados não foi inicializado corretamente.");
-        return;
-    }
-
-    // --- FLUXO 1: SOLICITAÇÃO DE RECUPERAÇÃO DE SENHA ---
-    if (window.authMode === "recuperar") {
-        if (!email) {
-            alert("Por favor, introduza o seu e-mail para recuperar a senha.");
-            return;
-        }
-        
-        btnPrincipal.innerText = "Enviando...";
-        btnPrincipal.disabled = true;
-
-        const { error } = await bancoSupabase.auth.resetPasswordForEmail(email, {
-            redirectTo: window.location.href,
-        });
-
-        if (error) {
-            alert("Erro ao enviar e-mail de recuperação: " + error.message);
-            btnPrincipal.innerText = "Enviar e-mail de recuperação";
-            btnPrincipal.disabled = false;
-        } else {
-            alert("E-mail de recuperação enviado! Verifique a sua caixa de entrada.");
-            configurarModoLogin();
-            fecharModalLogin();
-        }
-        return; 
-    }
-
-    // --- FLUXO 2: GRAVAÇÃO DA NOVA SENHA (PÓS-CLIQUE NO E-MAIL) ---
-    if (window.authMode === "processar-nova-senha") {
-        if (!senha || senha.length < 6) {
-            alert("A nova senha precisa de ter pelo menos 6 caracteres.");
-            return;
-        }
-
-        btnPrincipal.innerText = "Atualizando...";
-        btnPrincipal.disabled = true;
-
-        const { error } = await bancoSupabase.auth.updateUser({ password: senha });
-
-        if (error) {
-            alert("Erro ao atualizar a senha: " + error.message);
-            btnPrincipal.innerText = "Salvar Nova Senha";
-            btnPrincipal.disabled = false;
-        } else {
-            alert("Senha atualizada com sucesso! Já pode iniciar sessão.");
-            window.location.href = window.location.pathname; 
-        }
-        return; 
-    }
-
-    // Validação de campos exclusiva para os fluxos comuns de Login e Cadastro
-    if (!email || !senha) {
-        alert("Por favor, preencha todos os campos.");
-        return;
-    }
-
-    btnPrincipal.innerText = "Aguarde...";
-    btnPrincipal.disabled = true;
-
-    // --- FLUXO 3: CADASTRO PADRÃO ---
-    if (window.authMode === "cadastro") {
-        try {
-            console.log("Executando cadastro para:", email);
-            const { data, error } = await bancoSupabase.auth.signUp({ email: email, password: senha });
-            
-            if (error) {
-                alert("Erro ao cadastrar: " + error.message);
-                btnPrincipal.innerText = "Cadastrar Usuário";
-                btnPrincipal.disabled = false;
-            } else {
-                alert("Cadastro realizado com sucesso! Verifique seu e-mail para confirmação.");
-                configurarModoLogin();
-            }
-        } catch (err) {
-            alert("Erro inesperado: " + err.message);
-            btnPrincipal.disabled = false;
-        }
-        return;
-    }
-
-    // --- FLUXO 4: LOGIN PADRÃO ---
-    if (window.authMode === "login") {
-        try {
-            console.log("Executando login para:", email);
-            const { data, error } = await bancoSupabase.auth.signInWithPassword({ email: email, password: senha });
-            
-            if (error) {
-                alert("Erro no acesso: " + error.message);
-                btnPrincipal.innerText = "Entrar";
-                btnPrincipal.disabled = false;
-            } else {
-                alert("Acesso concedido!");
-                fecharModalLogin();
-                window.location.reload(); 
-            }
-        } catch (err) {
-            alert("Erro inesperado: " + err.message);
-            btnPrincipal.disabled = false;
-        }
-    }
-}
-
-// 5. DETECTOR AUTOMÁTICO DO LINK DE RETORNO DO SUPABASE
-window.addEventListener('DOMContentLoaded', () => {
-    if (window.location.hash && window.location.hash.includes("type=recovery")) {
-        window.authMode = "processar-nova-senha";
-        
-        document.getElementById("login-modal").style.display = "flex";
-        document.getElementById("login-modal-title").innerText = "Definir Nova Senha";
-        
-        document.getElementById("auth-email").parentElement.style.display = "none"; 
-        document.getElementById("auth-password").parentElement.style.display = "flex"; 
-        document.getElementById("auth-password").parentElement.querySelector('label').innerText = "Nova Senha";
-        document.getElementById("auth-password").placeholder = "Introduza a nova senha (mín. 6 caracteres)";
-        document.getElementById("auth-password").value = "";
-        
-        document.getElementById("btn-auth-primary").innerText = "Salvar Nova Senha";
-        document.getElementById("auth-switch-link").parentElement.style.display = "none"; 
-    }
-});
 
 function focarPontoPorDataEHora(textoDataHora) {
     if (!dadosPlanilhaBrutos || !dadosPlanilhaBrutos.length) {
